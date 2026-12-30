@@ -1,0 +1,98 @@
+.cc-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--cc-border);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 0;
+}
+.cc-navbar .nav-link {
+  color: var(--cc-text);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+}
+.cc-navbar .nav-link:hover, .cc-navbar .nav-link.active {
+  color: var(--cc-blue);
+  background: #EFF6FF;
+}
+
+.cc-hero {
+  background: linear-gradient(135deg, #0B1F3A 0%, #132F57 60%, #1D4ED8 100%);
+  color: #fff;
+  padding: 5rem 0 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.cc-hero::after {
+  content: "";
+  position: absolute;
+  width: 520px; height: 520px;
+  right: -140px; top: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,148,136,0.28) 0%, transparent 70%);
+}
+.cc-hero h1 {
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.cc-hero-mockup {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(6px);
+}
+.cc-stat-tile {
+  background: #fff;
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--cc-shadow);
+}
+.cc-stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+}
+.cc-feature-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  background: #EFF6FF;
+  color: var(--cc-blue);
+}
+.cc-feature-icon.teal { background: var(--cc-teal-soft); color: var(--cc-teal); }
+.cc-feature-icon.navy { background: #E2E8F0; color: var(--cc-navy); }
+
+.cc-footer {
+  background: var(--cc-navy);
+  color: #CBD5E1;
+  padding: 3.5rem 0 1.5rem;
+  margin-top: 4rem;
+}
+.cc-footer h6 { color: #fff; font-weight: 700; margin-bottom: 1rem; }
+.cc-footer a { color: #CBD5E1; display: block; margin-bottom: 0.45rem; font-size: 0.92rem; }
+.cc-footer a:hover { color: #fff; }
+
+.cc-auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #F4F6FA 0%, #E0E7FF 100%);
+}
+.cc-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--cc-border);
+  box-shadow: var(--cc-shadow-md);
+  padding: 2rem;
+}
+.cc-auth-card.wide { max-width: 680px; }

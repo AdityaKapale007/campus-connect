@@ -1,0 +1,18 @@
+# Persistent file-backed local profile using H2 in MySQL compatibility mode (no demo data seeded).
+# Data is saved permanently inside ./data/campusconnect_db.mv.db across server restarts.
+# Set ADMIN_EMAIL and ADMIN_PASSWORD environment variables on first launch to create the initial admin account.
+# For MySQL 8 production deployment, use SPRING_PROFILES_ACTIVE=mysql.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/campusconnect_db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=TRUE;WRITE_DELAY=0
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:false}
+      path: /h2-console

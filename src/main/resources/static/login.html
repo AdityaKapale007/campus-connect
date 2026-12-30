@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — CampusConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/theme.css" rel="stylesheet"><link href="/css/public.css" rel="stylesheet">
+</head>
+<body>
+  <div class="cc-auth-wrap">
+    <div class="cc-auth-card">
+      <div class="text-center mb-4">
+        <a href="/" class="cc-logo mb-2"><span class="cc-logo-mark"><i class="bi bi-mortarboard-fill"></i></span><span>CampusConnect</span></a>
+        <h4 class="fw-bold mt-2 mb-1">Welcome Back</h4>
+        <p class="text-muted small mb-0">Sign in to your Student, Faculty, or Admin dashboard</p>
+      </div>
+      <div id="login-error" class="alert alert-danger py-2 small d-none"></div>
+      <form id="login-form">
+        <div class="mb-3"><label class="form-label small fw-semibold">Email Address</label><input type="email" id="email" class="form-control" required placeholder="you@college.edu"></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Password</label><input type="password" id="password" class="form-control" required placeholder="Enter password"></div>
+        <div class="d-flex justify-content-between align-items-center mb-3 small">
+          <a href="/faculty-login.html">Faculty Portal →</a>
+          <a href="/forgot-password.html">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-cc-primary w-100 py-2" id="login-btn">Sign In</button>
+      </form>
+      <div class="text-center small mt-3 text-muted">New student? <a href="/register.html" class="fw-semibold">Create an account</a></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script><script src="/js/ui.js"></script><script src="/js/auth.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error');
+      const btn = document.getElementById('login-btn');
+      errBox.classList.add('d-none'); btn.disabled = true;
+      try {
+        const data = await CC_API.post('/auth/login', {
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        });
+        CC_API.setSession(data);
+        CC_AUTH.redirectByRole(data.user.role);
+      } catch (err) {
+        errBox.textContent = err.message; errBox.classList.remove('d-none');
+      } finally { btn.disabled = false; }
+    });
+  </script>
+</body>
+</html>

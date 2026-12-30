@@ -1,0 +1,144 @@
+:root {
+  --cc-navy: #0B1F3A;
+  --cc-navy-light: #132F57;
+  --cc-blue: #1D4ED8;
+  --cc-blue-hover: #1E40AF;
+  --cc-teal: #0D9488;
+  --cc-teal-soft: #E6FFFA;
+  --cc-bg: #F4F6FA;
+  --cc-surface: #FFFFFF;
+  --cc-border: #E2E8F0;
+  --cc-text: #1E293B;
+  --cc-muted: #64748B;
+  --cc-success: #16A34A;
+  --cc-success-soft: #DCFCE7;
+  --cc-warning: #EA580C;
+  --cc-warning-soft: #FFEDD5;
+  --cc-danger: #DC2626;
+  --cc-danger-soft: #FEE2E2;
+  --cc-radius: 12px;
+  --cc-radius-sm: 8px;
+  --cc-shadow: 0 2px 10px rgba(11, 31, 58, 0.06);
+  --cc-shadow-md: 0 8px 24px rgba(11, 31, 58, 0.10);
+  --cc-sidebar-w: 264px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--cc-bg);
+  color: var(--cc-text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--cc-blue); text-decoration: none; }
+a:hover { color: var(--cc-blue-hover); }
+
+.cc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--cc-navy);
+}
+.cc-logo-mark {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cc-navy), var(--cc-blue));
+  color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+}
+.cc-logo.light { color: #fff; }
+.cc-logo.light .cc-logo-mark { background: linear-gradient(135deg, var(--cc-teal), var(--cc-blue)); }
+
+.btn-cc-primary {
+  background: var(--cc-blue);
+  border-color: var(--cc-blue);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--cc-radius-sm);
+  padding: 0.55rem 1.2rem;
+}
+.btn-cc-primary:hover { background: var(--cc-blue-hover); border-color: var(--cc-blue-hover); color: #fff; }
+
+.btn-cc-navy {
+  background: var(--cc-navy);
+  border-color: var(--cc-navy);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--cc-radius-sm);
+}
+.btn-cc-navy:hover { background: var(--cc-navy-light); color: #fff; }
+
+.btn-cc-teal {
+  background: var(--cc-teal);
+  border-color: var(--cc-teal);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--cc-radius-sm);
+}
+.btn-cc-teal:hover { background: #0F766E; color: #fff; }
+
+.cc-card {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  box-shadow: var(--cc-shadow);
+  padding: 1.25rem;
+}
+
+.cc-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.cc-badge-success { background: var(--cc-success-soft); color: var(--cc-success); }
+.cc-badge-warning { background: var(--cc-warning-soft); color: var(--cc-warning); }
+.cc-badge-danger { background: var(--cc-danger-soft); color: var(--cc-danger); }
+.cc-badge-info { background: #DBEAFE; color: var(--cc-blue); }
+.cc-badge-teal { background: var(--cc-teal-soft); color: var(--cc-teal); }
+.cc-badge-muted { background: #F1F5F9; color: var(--cc-muted); }
+
+/* Toast container */
+#cc-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+.cc-toast {
+  background: #fff;
+  border-left: 4px solid var(--cc-blue);
+  border-radius: 10px;
+  box-shadow: var(--cc-shadow-md);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: ccSlideIn 0.2s ease-out;
+}
+.cc-toast.success { border-left-color: var(--cc-success); }
+.cc-toast.error { border-left-color: var(--cc-danger); }
+.cc-toast.warning { border-left-color: var(--cc-warning); }
+@keyframes ccSlideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.cc-empty {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: var(--cc-muted);
+}
+.cc-empty i { font-size: 2.4rem; opacity: 0.45; margin-bottom: 0.75rem; display: block; }

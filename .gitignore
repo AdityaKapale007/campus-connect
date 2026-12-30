@@ -1,0 +1,28 @@
+# Compiled / Build artifacts
+target/
+*.jar
+*.war
+*.class
+
+# Uploads & runtime data
+uploads/
+data/
+logs/
+*.log
+
+# Environment files
+.env
+.env.local
+application-local.yml
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
